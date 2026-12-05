@@ -2,7 +2,7 @@ require('dotenv').config();
 const express=require('express'),multer=require('multer'),crypto=require('crypto'),fs=require('fs'),path=require('path'),nodemailer=require('nodemailer');
 const E=process.env,PORT=E.PORT||3000,BASE=(E.BASE_URL||`http://localhost:${PORT}`).replace(/\/$/,''),SK=E.PAYSTACK_SECRET_KEY;
 if(!E.ADMIN_PASSWORD){console.error('Set ADMIN_PASSWORD in .env');process.exit(1)}
-const SECRET=E.SESSION_SECRET||crypto.randomBytes(32).toString('hex'),SHIP=2500,STAT=['Pending','Processing','Shipped','Delivered'];
+const SECRET=E.SESSION_SECRET||crypto.randomBytes(32).toString('hex'),SHIP=Free,STAT=['Pending','Processing','Shipped','Delivered'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),naira=n=>'₦'+Number(n).toLocaleString('en-NG');
 /* ---- storage (JSON file; swap for SQLite/Postgres when you grow) ---- */
 const FILE=path.join(__dirname,'data','db.json');
