@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velvet Bloom Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7f6;--card:#fff;--ink:#3b2230;--mute:#8a6b79;--rose:#e8799b;--blush:#ffe3ea;--line:#f3d6de}
+@media(prefers-color-scheme:dark){:root{--bg:#21121b;--card:#2e1a26;--ink:#fbe9ef;--mute:#c9a3b3;--blush:#3b2230;--line:#4a2d3c}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:300 15px Poppins,system-ui,sans-serif;padding:20px 5vw 60px}
+h1,h3{font-family:'Playfair Display',serif}h1{color:var(--rose)}.card{background:var(--card);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 28px rgba(232,121,155,.15)}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:30px;padding:10px 22px;background:var(--rose);color:#fff;margin-top:12px}button.g{background:var(--blush);color:var(--rose);margin:0}
+.tr{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.tr>span{flex:1;min-width:140px}.tr select{width:150px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tabs{display:flex;gap:8px;margin-top:14px}.hid{display:none}#msg{color:#c0392b;font-size:.85rem;min-height:18px;margin-top:8px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><h1>Velvet Bloom · Admin ✿</h1><div><a href="/" style="color:var(--rose)">View shop</a> <button class="g hid" id="lo" style="margin-left:10px">Log out</button></div></div>
+<div class="card" id="login" style="max-width:380px"><h3>Sign in</h3><label>Password</label><input id="pw" type="password"><button id="go">Log in</button><p id="msg"></p></div>
+<div id="app" class="hid"><div class="tabs"><button class="g" id="t1">Products</button><button class="g" id="t2">Orders <span id="oc"></span></button></div>
+<div id="p1"><div class="card"><h3>Add a product</h3><div class="two"><div><label>Name</label><input id="n"></div><div><label>Price (₦)</label><input id="pr" type="number" min="1"></div></div>
+<div class="two"><div><label>Category</label><input id="c" placeholder="Dresses"></div><div><label>Sizes (comma separated)</label><input id="s" value="S,M,L,XL"></div></div>
+<div class="two"><div><label>Badge (optional)</label><input id="tg"></div><div><label>Emoji (if no photo)</label><input id="em" value="👗"></div></div>
+<label>Description</label><textarea id="d" rows="3"></textarea><label>Photo (JPG, PNG or WebP, max 5MB)</label><input type="file" id="f" accept="image/jpeg,image/png,image/webp"><button id="sv">Save product</button><p id="m2"></p></div>
+<div class="card"><h3>Products</h3><div id="pl"></div></div></div>
+<div id="p2" class="hid"><div class="card"><h3>Paid orders</h3><div id="ol"></div></div></div></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=n=>'₦'+Number(n).toLocaleString(),ST=['Pending','Processing','Shipped','Delivered'];
+const api=async(u,o={})=>{const r=await fetch(u,{credentials:'same-origin',...o});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Error'),{status:r.status});return d};
+async function boot(){try{await api('/api/admin/me');$('login').classList.add('hid');$('app').classList.remove('hid');$('lo').classList.remove('hid');load();setInterval(loadOrders,20000)}catch(e){}}
+$('go').onclick=async()=>{try{await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})});boot()}catch(e){$('msg').textContent=e.message}};
+$('pw').onkeydown=e=>e.key==='Enter'&&$('go').click();
+$('lo').onclick=async()=>{await api('/api/admin/logout',{method:'POST'});location.reload()};
+function tab(n){$('p1').classList.toggle('hid',n!==1);$('p2').classList.toggle('hid',n!==2)}$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+async function load(){const p=await api('/api/products');$('pl').innerHTML=p.map(x=>`<div class="tr"><span>${esc(x.emoji)} <b>${esc(x.name)}</b> · ${esc(x.cat)}</span><span>${N(x.price)}</span><button class="g" data-d="${esc(x.id)}">Delete</button></div>`).join('')||'<p>No products yet.</p>';
+$('pl').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this product?'))return;await api('/api/admin/products/'+b.dataset.d,{method:'DELETE'});load()});loadOrders()}
+async function loadOrders(){try{const o=await api('/api/admin/orders');$('oc').textContent=o.length?'('+o.length+')':'';
+$('ol').innerHTML=o.map(x=>`<div class="tr" style="align-items:flex-start"><span><b>${esc(x.id)}</b> · ${esc(x.name)}<br><small>${esc(x.phone)} · ${esc(x.email)}<br>${esc(x.address)}<br>${x.items.map(i=>esc(i.q+'× '+i.name+' ('+i.sz+')')).join(', ')}</small></span><span><b>${N(x.total)}</b></span><select data-o="${esc(x.id)}">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')||'<p>No paid orders yet.</p>';
+$('ol').querySelectorAll('select').forEach(s=>s.onchange=()=>api('/api/admin/orders/'+s.dataset.o,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:s.value})}).catch(e=>alert(e.message)))}catch(e){if(e.status===401)location.reload()}}
+$('sv').onclick=async()=>{const fd=new FormData();[['name','n'],['price','pr'],['cat','c'],['sizes','s'],['tag','tg'],['emoji','em'],['desc','d']].forEach(([k,i])=>fd.append(k,$(i).value));if($('f').files[0])fd.append('image',$('f').files[0]);
+try{await api('/api/admin/products',{method:'POST',body:fd});$('m2').textContent='Saved ✿';['n','pr','c','tg','d','f'].forEach(i=>$(i).value='');load()}catch(e){$('m2').textContent=e.message}};
+boot();
+</script></body></html>

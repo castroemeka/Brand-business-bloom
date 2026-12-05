@@ -1,0 +1,134 @@
+[
+ {
+  "id": "p1",
+  "name": "Rosé Wrap Dress",
+  "cat": "Dresses",
+  "price": 28500,
+  "emoji": "👗",
+  "tag": "Bestseller",
+  "desc": "A flowing wrap dress in soft blush satin with a flattering tie waist. Perfect for brunch, weddings and everything between.",
+  "sizes": "S,M,L,XL",
+  "bg": "#f6b8cb"
+ },
+ {
+  "id": "p2",
+  "name": "Petal Ruffle Blouse",
+  "cat": "Tops",
+  "price": 14500,
+  "emoji": "👚",
+  "tag": "New",
+  "desc": "Romantic ruffled sleeves on a lightweight chiffon blouse. Pair with high-waist trousers or a midi skirt.",
+  "sizes": "S,M,L",
+  "bg": "#ffd9c9"
+ },
+ {
+  "id": "p3",
+  "name": "Blossom Pleated Skirt",
+  "cat": "Skirts",
+  "price": 17900,
+  "emoji": "🩰",
+  "tag": "",
+  "desc": "Floaty pleats that dance as you walk. Elastic comfort waist, midi length.",
+  "sizes": "S,M,L,XL",
+  "bg": "#e9c8f2"
+ },
+ {
+  "id": "p4",
+  "name": "Lilac Dream Jumpsuit",
+  "cat": "Sets",
+  "price": 32000,
+  "emoji": "💜",
+  "tag": "Limited",
+  "desc": "A wide-leg jumpsuit in dreamy lilac crepe with a cinched waist and deep pockets.",
+  "sizes": "S,M,L",
+  "bg": "#d6c6f5"
+ },
+ {
+  "id": "p5",
+  "name": "Cream Silk Scarf",
+  "cat": "Accessories",
+  "price": 6500,
+  "emoji": "🧣",
+  "tag": "",
+  "desc": "Pure silk-feel scarf with a hand-painted floral print. Wear it in your hair, on your bag or round your neck.",
+  "sizes": "One size",
+  "bg": "#fff0d6"
+ },
+ {
+  "id": "p6",
+  "name": "Peony Co-ord Set",
+  "cat": "Sets",
+  "price": 36500,
+  "emoji": "🌺",
+  "tag": "New",
+  "desc": "Matching cropped top and high-waist trousers in a rich peony pink. Look put-together in seconds.",
+  "sizes": "S,M,L,XL",
+  "bg": "#f9a8c4"
+ },
+ {
+  "id": "p7",
+  "name": "Honey Gold Heels",
+  "cat": "Shoes",
+  "price": 24500,
+  "emoji": "👠",
+  "tag": "New",
+  "desc": "Elegant block heels in a warm gold finish with a cushioned insole, comfortable enough to dance in all night.",
+  "sizes": "37,38,39,40,41",
+  "bg": "#f3dfa8"
+ },
+ {
+  "id": "p8",
+  "name": "Mauve Satin Gown",
+  "cat": "Dresses",
+  "price": 48000,
+  "emoji": "👗",
+  "tag": "Limited",
+  "desc": "A floor-length satin gown with a soft cowl neckline and a gentle train. Made for weddings, galas and unforgettable entrances.",
+  "sizes": "S,M,L,XL",
+  "bg": "#d9b8d4"
+ },
+ {
+  "id": "p9",
+  "name": "Daisy Straw Tote",
+  "cat": "Accessories",
+  "price": 11800,
+  "emoji": "👜",
+  "tag": "",
+  "desc": "A handwoven straw tote with a daisy charm and roomy lining. Your new favourite for market runs and beach days.",
+  "sizes": "One size",
+  "bg": "#fbe7b5"
+ },
+ {
+  "id": "p10",
+  "name": "Sakura Knit Cardigan",
+  "cat": "Tops",
+  "price": 19500,
+  "emoji": "🧶",
+  "tag": "Bestseller",
+  "desc": "A cosy cropped cardigan in soft cherry-blossom knit with pearl buttons. Layer it over any outfit for instant charm.",
+  "sizes": "S,M,L,XL",
+  "bg": "#fcc9d6"
+ },
+ {
+  "id": "p11",
+  "name": "Sunset Maxi Skirt",
+  "cat": "Skirts",
+  "price": 21500,
+  "emoji": "🌅",
+  "tag": "New",
+  "desc": "A flowing tiered maxi skirt in peach-to-rose ombré with a side slit and a comfortable stretch waistband.",
+  "sizes": "S,M,L,XL",
+  "bg": "#ffc9b0"
+ },
+ {
+  "id": "p12",
+  "name": "Pearl Drop Earrings",
+  "cat": "Accessories",
+  "price": 5200,
+  "emoji": "💎",
+  "tag": "",
+  "desc": "Delicate gold-plated drops with freshwater-style pearls. Lightweight, hypoallergenic and perfect for gifting.",
+  "sizes": "One size",
+  "bg": "#f5ece6"
+ }
+]
