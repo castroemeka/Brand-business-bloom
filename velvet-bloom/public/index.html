@@ -157,7 +157,7 @@ function renderCart(){$('cartBody').innerHTML=cart.length?cart.map(c=>`<div clas
 $('cartBody').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.m||b.dataset.p||b.dataset.r,c=cart.find(x=>x.k===k);if(!c)return;if(b.dataset.p)c.q++;else if(b.dataset.m)c.q--;else c.q=0;cart=cart.filter(x=>x.q>0);saveCart()});
 $('cartFoot').innerHTML=cart.length?`<div class="tot"><span>Subtotal</span><span>${naira(total())}</span></div><button class="btn" style="width:100%" onclick="checkout()">Checkout securely 🔒</button>`:''}
 function openCart(){$('drawer').classList.add('show')}function closeCart(){$('drawer').classList.remove('show')}
-const SHIP=Free;
+const SHIP=0;
 function checkout(){closeCart();$('cob').innerHTML=`<button class="x" onclick="closeM('co')">×</button><h2>Checkout 🔒</h2>
 <div class="two"><div><label>Full name</label><input id="cn"></div><div><label>Phone</label><input id="cp" type="tel"></div></div><label>Email</label><input id="ce" type="email"><label>Delivery address</label><textarea id="ca" rows="2"></textarea>
 <div class="tot" style="margin-top:18px"><span>Total (incl. ${naira(SHIP)} delivery)</span><span>${naira(total()+SHIP)}</span></div><p id="ce2" style="color:#c0392b;font-size:.85rem;min-height:20px"></p><button class="btn" style="width:100%" id="pay">Pay ${naira(total()+SHIP)} securely</button><p style="text-align:center;font-size:.75rem;color:var(--mute);margin-top:10px">You'll be taken to Paystack to complete payment.</p>`;
